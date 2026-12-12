@@ -190,7 +190,7 @@ experience:
 # contribution. Citation: "<authors>. <venue> (<venue_short>), <location>, <Month Year>. <extra>"
 publications:
   - title: '"Failure Is an Option": Broken Memory as a Timekeeper for Intermittent Computing'
-    url: https://marusz.com/papers/2026-07_mtj-timekeeping_Maruszewski.pdf
+    url: https://marusz.com/papers/2027-05_mtj-timekeeping_Maruszewski.pdf
     date: "2027-05"
     authors: [me, Jordan Athas, Allison Fleming, Christian Duffee, Eren Yildiz, Saad Ahmed, Yaman Sangar, Pedram Khalili Amiri, Josiah Hester]
     venue: In Proceedings of the ACM/IEEE International Conference on Embedded Artificial Intelligence and Sensing Systems
