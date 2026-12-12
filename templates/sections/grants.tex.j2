@@ -1,0 +1,10 @@
+\cvsection{Research Grants}
+\begin{cventries}
+<% for h in honors if h.grant %>
+\cventry
+  \cvtitleorg{<< h.name | link(h.url) >>}{<< h.org | tex >>}{<< h | daterange >>}
+  \begin{cvblock}
+    \item <% if h.desc %><< h.desc | tex >> <% endif %><< h.grant | tex >>
+  \end{cvblock}
+<% endfor %>
+\end{cventries}

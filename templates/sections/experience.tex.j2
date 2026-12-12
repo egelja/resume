@@ -1,0 +1,23 @@
+\cvsection{Experience}
+\begin{cventries}
+<% for o in experience %>
+\cventry
+  \cvplace{<< o.org | link(o.url) >>}{<< o.location | tex >>}
+<% for r in o.roles %>
+<% if not loop.first %>
+  \cvnextrole
+<% endif %>
+  \cvrole{<< r.title | link(r.url) >><% if r.team %>, << r.team | tex >><% endif %><% if r.location %> (<< r.location | tex >>)<% endif %>}{<< r | daterange >>}
+<% if r.summary %>
+  \cvsummary{<< r.summary | tex >>}
+<% endif %>
+<% if r.bullets %>
+  \begin{cvbullets}
+<% for b in r.bullets %>
+    \item << b | tex >>
+<% endfor %>
+  \end{cvbullets}
+<% endif %>
+<% endfor %>
+<% endfor %>
+\end{cventries}

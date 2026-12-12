@@ -1,0 +1,22 @@
+\cvsection{Publications}
+\begin{cventries}
+<% for p in publications %>
+\cventry
+  \cvtitlenote{<< p.title | link(p.url) >>}{<% if p.tag %><< p.tag | tex >>, <% endif %><< p.date | month >>}
+  \begin{cvblock}
+    \item << p.authors | authors >>. << p.venue | tex >><% if p.venue_short %> (\textbf{<< p.venue_short | tex >>})<% endif %><% if p.location %>, << p.location | tex >><% endif %>, << p.date | month_full >>.<% if p.extra %> << p.extra | tex >><% endif %>
+
+<% if p.authors | has_equal %>
+    \item \cvnote{(* denotes equal contribution)}
+<% endif %>
+<% if variant.options.pub_media and p.media %>
+    \item \textbf{Media Coverage:}
+    \begin{cvbullets}[topsep=0pt]
+<% for m in p.media %>
+      \item << m.outlet | tex >>. << m.title | link(m.url) >>. << m.date | day_full >>
+<% endfor %>
+    \end{cvbullets}
+<% endif %>
+  \end{cvblock}
+<% endfor %>
+\end{cventries}

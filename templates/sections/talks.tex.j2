@@ -1,0 +1,12 @@
+\cvsection{Talks and Presentations}
+\begin{cventries}
+<% for t in talks %>
+\cventry
+  \cvtitle{<< t.title | link(t.url) >>}{<< t | daterange >>}
+<% if t.desc %>
+  \begin{cvblock}
+    \item << t.desc | tex >>
+  \end{cvblock}
+<% endif %>
+<% endfor %>
+\end{cventries}

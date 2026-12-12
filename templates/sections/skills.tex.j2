@@ -1,0 +1,6 @@
+\cvsection{Technical Skills}
+\begin{cventries}[itemsep=0pt]
+<% for s in skills %>
+\item \cvskill{<< s.category | tex >>}{<< s['items'] | map('tex') | join(', ') >>}
+<% endfor %>
+\end{cventries}

@@ -1,0 +1,8 @@
+\cvname{<< profile.name | tex >>}
+<% for row in profile.contacts %>
+\cvcontacts{%
+<% for c in row %>
+  <% if not loop.first %>\cvsep<% endif %>\cvcontact{<< c.icon >>}{<% if c.url %>\href{<< c.url | url >>}{<< c.text | tex >>}<% else %><< c.text | tex >><% endif %>}%
+<% endfor %>
+}
+<% endfor %>

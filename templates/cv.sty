@@ -1,0 +1,104 @@
+% cv.sty: shared style for the CV and short CV.
+% Layout descends from Jake Gutierrez's resume template (MIT), itself based on
+% https://github.com/sb2nov/resume.
+%
+% ALL vertical spacing is defined here. Generated documents contain no \vspace.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cv}[2026/12/11 CV style]
+
+%---------- Page --------------------------------------------------------------
+\RequirePackage[letterpaper,margin=0.5in]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{microtype}
+\pagestyle{empty}
+\raggedright
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Machine-readable text (ATS)
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+%---------- Packages ----------------------------------------------------------
+\RequirePackage{xcolor}
+\RequirePackage{titlesec}
+\RequirePackage{enumitem}
+\RequirePackage{needspace}
+\RequirePackage{fontawesome5}
+\PassOptionsToPackage{hyphens}{url}
+\RequirePackage[colorlinks=true,breaklinks=true]{hyperref}
+
+\definecolor{cvlink}{HTML}{1F3A93}
+\hypersetup{linkcolor=cvlink,urlcolor=cvlink,citecolor=cvlink}
+\urlstyle{same}
+
+%---------- Spacing knobs -----------------------------------------------------
+\newlength{\cvindent}      \setlength{\cvindent}{0.15in}  % entries under a section rule
+\newlength{\cvsubindent}   \setlength{\cvsubindent}{1em}  % descriptions / citations
+\newlength{\cventrysep}    \setlength{\cventrysep}{6pt}   % between entries
+\newlength{\cvrolesep}     \setlength{\cvrolesep}{3pt}    % between roles in one org
+\newlength{\cvsectionbefore} \setlength{\cvsectionbefore}{8pt}
+\newlength{\cvsectionafter}  \setlength{\cvsectionafter}{5pt}
+
+%---------- Sections ----------------------------------------------------------
+\titleformat{\section}{\scshape\raggedright\large}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{\cvsectionbefore}{\cvsectionafter}
+% Use \cvsection, not \section: never leave a heading alone at the bottom of a page.
+\newcommand{\cvsection}[1]{\Needspace{5\baselineskip}\section{#1}}
+
+%---------- Lists -------------------------------------------------------------
+% Body of every section: one \cventry per entry.
+\newlist{cventries}{itemize}{1}
+\setlist[cventries]{label={}, leftmargin=\cvindent, labelwidth=0pt, labelsep=0pt,
+  topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=\cventrysep}
+
+% Bullets under an entry.
+\newlist{cvbullets}{itemize}{1}
+% Penalties of 10000 forbid page breaks inside a bullet list (keeps a role together).
+\setlist[cvbullets]{label=\textbullet, leftmargin=2.2em, labelsep=0.6em,
+  topsep=1pt, partopsep=0pt, parsep=0pt, itemsep=0pt,
+  beginpenalty=10000, midpenalty=10000, endpenalty=10000,
+  before={\small\interlinepenalty=10000\relax}}
+
+% Indented block (descriptions, citations).
+\newlist{cvblock}{itemize}{1}
+\setlist[cvblock]{label={}, leftmargin=\cvsubindent, labelwidth=0pt, labelsep=0pt,
+  topsep=1pt, partopsep=0pt, parsep=0pt, itemsep=2pt, before=\small}
+
+%---------- Header ------------------------------------------------------------
+\newcommand{\cvname}[1]{%
+  {\centering{\Huge\bfseries #1}\par}\vspace{3pt}}
+% \cvcontacts{item \cvsep item ...}: one centered line.
+\newcommand{\cvcontacts}[1]{{\centering\small #1\par}\vspace{1pt}}
+\newcommand{\cvsep}{\enspace\textbar\enspace}
+\newcommand{\cvcontact}[2]{\mbox{\faIcon{#1}\,\,#2}}
+
+%---------- Entries -----------------------------------------------------------
+% Start an entry; keeps its first lines together across pages.
+\newcommand{\cventry}{\Needspace{3\baselineskip}\item}
+
+% Row 1: bold place, location right.
+\newcommand{\cvplace}[2]{{\bfseries #1}\hfill{#2}\par\nopagebreak}
+% Row 2+: italic role/degree, date right.
+\newcommand{\cvrole}[2]{{\itshape #1\hfill #2\par}\nopagebreak}
+% Between roles of one org: the only place an org may break across pages.
+\newcommand{\cvnextrole}{\par\penalty0\vspace{\cvrolesep}}
+% Note line indented under an entry, e.g. "(* denotes equal contribution)".
+\newcommand{\cvnote}[1]{{\hspace*{\cvsubindent}\itshape #1\par}}
+% One-line summary under a role.
+\newcommand{\cvsummary}[1]{{\small #1\par}\nopagebreak}
+% Title row: bold title, plain right column.
+\newcommand{\cvtitle}[2]{{\bfseries #1}\hfill{#2}\par}
+% Same, with a small italic right column (publication tag/date).
+\newcommand{\cvtitlenote}[2]{{\bfseries #1}\hfill{\small\itshape #2}\par}
+% Title row with a secondary italic part: Title | Org ... date
+\newcommand{\cvtitleorg}[3]{{\bfseries #1}\enspace\textbar\enspace{\small\itshape #2}\hfill{#3}\par}
+
+% Compact one-line honor (short CV): smaller type so the stack reads as a list.
+\newcommand{\cvhonorline}[3]{{\small{\bfseries #1}\enspace\textbar\enspace{\itshape #2}\hfill{#3}\par}}
+
+%---------- Skills ------------------------------------------------------------
+\newcommand{\cvskill}[2]{{\small\textbf{#1}: #2\par}}
+
+\endinput

@@ -1,0 +1,20 @@
+\cvsection{Awards and Honors}
+<% if variant.options.honors_compact %>
+\begin{cventries}[itemsep=0pt]
+<% for h in honors %>
+\item \cvhonorline{<< h.name | link(h.url) >>}{<< h.org | tex >>}{<< h | daterange >>}
+<% endfor %>
+\end{cventries}
+<% else %>
+\begin{cventries}
+<% for h in honors %>
+\cventry
+  \cvtitleorg{<< h.name | link(h.url) >>}{<< h.org | tex >>}{<< h | daterange >>}
+<% if h.desc %>
+  \begin{cvblock}
+    \item << h.desc | tex >>
+  \end{cvblock}
+<% endif %>
+<% endfor %>
+\end{cventries}
+<% endif %>

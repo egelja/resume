@@ -1,0 +1,14 @@
+\cvsection{Projects}
+\begin{cventries}
+<% for p in projects %>
+\cventry
+  \cvtitle{<< p.name | link(p.url) >><% if p.tech %>\enspace\textbar\enspace{\small\itshape << p.tech | tex >>}<% endif %>}{<< p | daterange >>}
+<% if p.bullets %>
+  \begin{cvbullets}
+<% for b in p.bullets %>
+    \item << b | tex >>
+<% endfor %>
+  \end{cvbullets}
+<% endif %>
+<% endfor %>
+\end{cventries}

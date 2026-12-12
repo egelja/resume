@@ -1,0 +1,328 @@
+# Single source of truth for the CV and the short CV (resume).
+#
+# Inline markup (any text field): **bold**, *italic*, [text](url), "quotes".
+# LaTeX special characters (& % $ # _ ~ ^ { }) are escaped automatically.
+# Raw LaTeX escape hatch: replace a string with {latex: '...'}.
+#
+# Variant filtering: any mapping may carry `only: cv`, `only: resume`, or `only: []`
+# (hidden everywhere). Without `only`, an item appears in both documents.
+# A bullet is either a plain string or {text: ..., only: ...}.
+#
+# Dates: "YYYY-MM" (or "YYYY-MM-DD" for media); `end: present`; `expected: true`.
+
+variants:
+  cv:
+    title: CV
+    file: cv-Nikola_Maruszewski
+    sections: [education, publications, experience, honors, grants, talks, skills]
+    options:
+      pub_media: true
+      honors_compact: false
+  resume:
+    title: Short CV
+    file: resume-Nikola_Maruszewski
+    # A `pagebreak` entry forces a new page; the build fails if the content before it overflows.
+    sections: [education, experience, honors, skills, publications]
+    options:
+      pub_media: true
+      honors_compact: true
+      max_pages: 2  # build fails if exceeded
+      fontsize: 10pt  # 10pt | 11pt | 12pt
+
+style:
+  font: libertinus  # cm | xcharter | libertinus
+
+profile:
+  name: Nikola Vuk Maruszewski
+  # Each inner list is one centered line of the header.
+  contacts:
+    - - {icon: phone, text: (847) 644-3542, url: "tel:+18476443542"}
+      - {icon: envelope, text: nikola@marusz.com, url: "mailto:nikola@marusz.com"}
+      - {icon: globe, text: marusz.com, url: "https://marusz.com"}
+      - {icon: linkedin, text: nikola-maruszewski, url: "https://www.linkedin.com/in/nikola-maruszewski/"}
+      - {icon: flag-usa, text: United States Citizen}
+    - - {icon: envelope, text: nikola@gatech.edu, url: "mailto:nikola@gatech.edu"}
+      - {icon: github, text: egelja, url: "https://github.com/egelja"}
+      - {icon: orcid, text: 0009-0009-5468-4085, url: "https://orcid.org/0009-0009-5468-4085"}
+      - {icon: mastodon, text: "@nikola@discuss.systems", url: "https://discuss.systems/@nikola"}
+
+# ---------------------------------------------------------------------------
+education:
+  - institution: Georgia Institute of Technology
+    url: https://www.gatech.edu/
+    location: Atlanta, GA
+    degree: PhD, Computer Science
+    start: "2025-08"
+    end: "2029-05"
+    expected: true
+    bullets:
+      - "**GPA:** 4.00/4.00"
+      - "**Advisor:** [Josiah Hester](https://josiahhester.com/)"
+    coursework:
+      - Advanced Operating Systems
+      - Real-Time Systems (in progress)
+      - Computational Science and Engineering Algorithms
+
+  - institution: Northwestern University
+    url: https://www.northwestern.edu/
+    location: Evanston, IL
+    degree: Master of Science, Computer Engineering
+    start: "2024-04"
+    end: "2025-06"
+    bullets:
+      - "**GPA:** 4.00/4.00"
+      - "**Thesis:** [Improved Prefetching Techniques for Linked Data Structures](https://arxiv.org/abs/2505.21669)"
+      - >-
+        **Committee:**
+        [*Nikos Hardavellas*](https://users.cs.northwestern.edu/~hardav/) (advisor),
+        [Peter Dinda](https://users.cs.northwestern.edu/~pdinda/),
+        [Russ Joseph](https://www.eecs.northwestern.edu/~rjoseph/)
+    coursework:
+      - Advanced Computer Architecture
+      - Parallel Architectures
+      - Advanced VLSI IC Design
+      - Deep Learning
+
+  - institution: Northwestern University
+    url: https://www.northwestern.edu/
+    location: Evanston, IL
+    degree: Bachelor of Science, Computer Science
+    start: "2022-09"
+    end: "2025-06"
+    bullets:
+      - "**GPA:** 4.00/4.00, *summa cum laude*"
+      - "[Dean's list with High Honors](https://www.mccormick.northwestern.edu/students/undergraduate/student-prizes-awards.html#awards), all quarters"
+    coursework:
+      - Operating Systems
+      - Distributed Systems
+      - Computer Networking
+      - Compiler Construction
+      - Code Analysis and Transformation (LLVM)
+      - Computer Architecture
+      - Advanced Digital Design
+      - ASIC and FPGA Design
+      - Programming Massively Parallel Processors (CUDA)
+      - Machine Learning
+
+# ---------------------------------------------------------------------------
+# Grouped by organization; roles render in the order listed here.
+experience:
+  - org: Georgia Institute of Technology
+    url: https://gatech.edu
+    location: Atlanta, GA
+    roles:
+      - title: Graduate Researcher
+        team: "[Ka Moamoa Lab](https://kamoamoa.com/)"
+        start: "2025-08"
+        end: present
+        bullets:
+          - Developed FLINT, a timekeeper for intermittent computing built on magnetic tunnel junction (MTJ) arrays (SenSys '27).
+          - Awarded a [CRNCH fellowship](https://crnch.gatech.edu/crnch-fellowship/) to support this MTJ work.
+          - Developed a reactive Edge-AI system for multimodal, on-device inference across heterogeneous compute (CPU/GPU/HTP), including deployment of Whisper, LLM, and VLM models on Qualcomm QCS6490 platforms.
+      - title: Graduate Teaching Assistant
+        start: "2026-08"
+        end: "2026-12"
+        summary: "Teaching assistant for CS 6210: Advanced Operating Systems."
+        bullets:
+          - Held office hours and answered student questions on course material and projects.
+          - Helped develop and grade assignments and exams.
+
+  - org: Caterpillar, Inc.
+    url: https://cat.com
+    location: Peoria, IL
+    roles:
+      - title: Machine Learning Developer
+        location: Remote, consulting
+        start: "2024-09"
+        end: present
+        summary: Worked part-time in the Autonomy and Automation Division on Machine Learning pipelines.
+        bullets:
+          - Brought project from prototype to MVP and led initial production deployment.
+          - Partnered with lead architect on major system design decisions.
+          - Designed and implemented key pipeline features end-to-end.
+          - Onboarded and mentored new team members.
+      - title: Software Engineering Intern
+        start: "2024-06"
+        end: "2024-08"
+        summary: Worked in the Autonomy and Automation Division on computer vision and data processing.
+        bullets:
+          - Designed and implemented a new data warehouse and processing pipeline in Python.
+          - Built distributed concurrency control for distributed compute using ZooKeeper.
+          - Developed a smartphone vehicle calibration system using OpenCV in Python.
+
+  - org: Northwestern University
+    url: https://www.northwestern.edu/
+    location: Evanston, IL
+    roles:
+      - title: Undergraduate Researcher
+        team: "[PARAG@N Lab](https://paragon.cs.northwestern.edu/#Research)"
+        start: "2022-09"
+        end: "2025-06"
+        summary: Led a research project to design improved Quantum Systems software.
+        bullets:
+          - Designed and programmed a quantum compiler to optimize quantum circuits for emerging quantum computer topologies.
+          - Created a development framework and tools for further quantum systems research.
+          - Student leader of the project while an undergraduate student.
+      - title: Teaching Assistant
+        url: https://www.mccormick.northwestern.edu/computer-science/academics/undergraduate/peer-mentor-program/
+        start: "2023-06"
+        end: "2024-06"
+        summary: "Acted as an undergraduate peer mentor for CS 321: Programming Languages and CS 213: Intro to Computer Systems."
+        bullets:
+          - Held several office hours each week.
+          - Answered questions, both synchronously in office hours and asynchronously on a Piazza message board.
+          - Helped develop and test homeworks and exams.
+
+  - org: Ansys, Inc.
+    url: https://ansys.com
+    location: Evanston, IL
+    roles:
+      - title: Campus Ambassador
+        start: "2023-09"
+        end: "2024-06"
+        summary: Acted as the Campus Ambassador for Ansys at Northwestern.
+        bullets:
+          - Researched and scheduled outreach meetings with campus groups to promote Ansys tools.
+          - Organized and ran lunch info sessions, handling logistics and coordination.
+
+# ---------------------------------------------------------------------------
+# authors: `me` is replaced by profile.name in bold; a trailing `*` marks equal
+# contribution. Citation: "<authors>. <venue> (<venue_short>), <location>, <Month Year>. <extra>"
+publications:
+  - title: '"Failure Is an Option": Broken Memory as a Timekeeper for Intermittent Computing'
+    url: https://marusz.com/papers/2026-07_mtj-timekeeping_Maruszewski.pdf
+    date: "2027-05"
+    authors: [me, Jordan Athas, Allison Fleming, Christian Duffee, Eren Yildiz, Saad Ahmed, Yaman Sangar, Pedram Khalili Amiri, Josiah Hester]
+    venue: In Proceedings of the ACM/IEEE International Conference on Embedded Artificial Intelligence and Sensing Systems
+    venue_short: SenSys '27
+    location: Boulder, CO, USA
+    extra: >-
+      Also, arXiv Hardware Architecture (cs.AR)
+      [arXiv:2607.23000](https://arxiv.org/abs/2607.23000), July 2026.
+
+  - title: "SEQC: Stratify-Elaborate Quantum Compilation Towards Modular Hybrid Architectures"
+    url: https://marusz.com/papers/2026-09_quantum-chiplet_Maruszewski-Jeng.pdf
+    date: "2026-09"
+    authors: [Mingyoung Jessica Jeng*, me*, Mu-Te Lau, Connor Selna, Michael Gavrincea, Kaitlin N. Smith, Nikos Hardavellas]
+    venue: In Proceedings of the IEEE International Conference on Quantum Computing and Engineering
+    venue_short: QCE
+    location: Toronto, ON, Canada
+    extra: >-
+      Also, [arXiv:2501.08478](https://arxiv.org/abs/2501.08478).
+    media:
+      - outlet: The Quantum Insider
+        title: Researchers Say Quantum Compiler Boosts Speed And Reliability For Chiplet-Based Modular Systems
+        url: https://thequantuminsider.com/2025/01/22/researchers-say-quantum-compiler-boosts-speed-and-reliability-for-chiplet-based-modular-systems/
+        date: "2025-01-22"
+      - outlet: Semiconductor Engineering
+        title: Parallelized Compilation Pipeline Optimized for Chiplet-Based Quantum Computers
+        url: https://semiengineering.com/parallelized-compilation-pipeline-optimized-for-chiplet-based-quantum-computers/
+        date: "2025-01-21"
+
+  - title: Improved Prefetching Techniques for Linked Data Structures
+    url: https://marusz.com/papers/2025-06_prefetching-lds_Maruszewski.pdf
+    tag: M.S. Thesis
+    date: "2025-06"
+    authors: [me]
+    venue: M.S. Thesis, Northwestern University, Technical Report NU-CS-2025-05
+    location: Evanston, IL
+    extra: >-
+      DOI: [https://doi.org/10.21985/n2-bsav-a158](https://doi.org/10.21985/n2-bsav-a158).
+      Also, arXiv Hardware Architecture (cs.AR)
+      [arXiv:2505.21669](https://arxiv.org/abs/2505.21669), June 2025.
+
+# ---------------------------------------------------------------------------
+# Honors with a `grant:` field are also listed under Research Grants.
+honors:
+  - name: CRNCH Fellowship
+    url: https://crnch.gatech.edu/crnch-fellowship/
+    org: Georgia Institute of Technology
+    date: "2026-08"
+    desc: Fellowship awarded by Georgia Tech's Center for Research into Novel Computing Hierarchies (CRNCH).
+
+  - name: Outstanding CS Senior
+    url: https://www.mccormick.northwestern.edu/computer-science/news-events/news/articles/2025/2025-outstanding-cs-seniors.html
+    org: Northwestern University
+    date: "2025-05"
+    desc: Given to the top members of the graduating Computer Science class at Northwestern.
+
+  - name: {latex: 'Tau Beta Pi ($\mathrm{TB}\Pi$)'}
+    url: https://www.tbp.org/home.cfm
+    org: Northwestern University
+    date: "2024-11"
+    desc: Engineering honor society. IL-Gamma chapter.
+
+  - name: McCormick Summer Research Award
+    url: https://www.mccormick.northwestern.edu/students/undergraduate/research-opportunities/grants-awards.html
+    org: Northwestern University
+    date: "2023-05"
+    desc: '*Title:* "A Compiler for Quantum Chiplets." Advised by Nikos Hardavellas.'
+    grant: $4500 (supplemented to $8000).
+
+  - name: Northwestern Academic Year Undergraduate Research Award
+    url: https://undergradresearch.northwestern.edu/funding/ayurg/
+    org: Northwestern University
+    date: "2023-02"
+    desc: '*Title:* "A Compiler for Quantum Chiplets." Advised by Nikos Hardavellas.'
+    grant: $1000.
+
+  - name: Dean's List with High Honors
+    url: https://www.mccormick.northwestern.edu/students/undergraduate/student-prizes-awards.html
+    org: Northwestern University
+    start: "2022-12"
+    end: "2025-06"
+    desc: Awarded each quarter to students with a 4.00 GPA. Received every quarter at Northwestern.
+
+# ---------------------------------------------------------------------------
+talks:
+  - title: A Compilation Framework for Chiplet-Based Quantum Computing Systems
+    date: "2023-09"
+    desc: Given at [Northwestern University](https://www.mccormick.northwestern.edu/computer-science/news-events/news/articles/2023/showcase-highlights-undergraduate-student-summer-research-projects.html).
+  - title: Quantum Computing Research at PARAG@N
+    date: "2023-05"
+    desc: Lecture given for a class session of [COMP_ENG 456](https://www.mccormick.northwestern.edu/electrical-computer/academics/courses/descriptions/456.html) at Northwestern University.
+
+# ---------------------------------------------------------------------------
+skills:
+  - category: Languages
+    items: [C, C++, Python, Bash, SystemVerilog, Verilog, VHDL, "x86, ARM, and RISC-V assembly"]
+  - category: Embedded & Hardware
+    items:
+      - MSP430 MCUs
+      - intermittent/batteryless systems
+      - Qualcomm QCS6490 (CPU/GPU/HTP)
+      - PCB design (Eagle)
+      - {latex: 'SPI/I\textsuperscript{2}C/UART'}
+      - FPGA (Intel Quartus)
+      - MTJ device characterization
+  - category: EDA & Simulation
+    items: ["Cadence (Spectre, Genus, Xcelium, Innovus)", ModelSim/Questa, UVM, Sniper, Monte Carlo device modeling]
+  - category: Compilers & Systems
+    items: [LLVM/Clang, GCC, Qiskit, CUDA, Docker, Linux, Git, ZooKeeper]
+  - category: Machine Learning
+    items: [PyTorch, NumPy, Polars, Scikit-learn, on-device Whisper/LLM/VLM deployment]
+
+# ---------------------------------------------------------------------------
+# Hidden in both documents (kept for reference). Add `projects` to a variant's
+# sections and drop `only: []` to show them.
+projects:
+  - name: MediumAnt
+    url: https://www.nikola.cx/projects/mediumant
+    tech: C, Pololu Wixel, Pololu Micro Maestro, Servos
+    start: "2022-01"
+    end: "2022-02"
+    only: []
+    bullets:
+      - Six-legged ant-like robot created in collaboration with Dr. Shai Revzen at the BIRDS Lab at the University of Michigan.
+      - Built from laser-cut styrofoam; moves using 360° servos controlled by a Pololu Micro Maestro.
+      - Movement control accomplished by two wirelessly communicating Pololu Wixels, one on the robot to control motors and the other connected to a PC to receive commands.
+  - name: Self-Balancing Robot
+    url: https://www.nikola.cx/projects/self-balancing-robot
+    tech: C++, Arduino, MPU6050, L298N
+    start: "2020-01"
+    end: "2021-07"
+    only: []
+    bullets:
+      - Two wheeled self-balancing robot using a MPU6050 gyroscope and L298N motor controller.
+      - All code is written in C++; the motors are PID controlled using the angle of the robot reported by the gyroscope.
+      - The bulk of the work was done from 2020.01.06 to 2020.01.24, with additional work during July 2021.
