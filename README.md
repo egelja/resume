@@ -49,7 +49,10 @@ content before it overflows.
 
 **Publications.** `authors` is a list. `me` is replaced by the name in `profile` and set in
 bold, and a trailing `*` marks equal contribution. The citation reads
-`<authors>. <venue> (<venue_short>), <location>, <Month Year>. <extra>`.
+`<authors>. <venue> (<venue_short>), <location>, <Month Year>. DOI: <doi>. Also, arXiv
+<arxiv.category> arXiv:<arxiv.id>, <arxiv.date>. <extra>`. `doi` and `arxiv` (a mapping with `id`,
+`category` such as `Hardware Architecture (cs.AR)`, and `date` as `"YYYY-MM"`) are optional and
+render as links; `extra` is free text for anything else.
 
 **Honors and grants.** An honor with a `grant:` field also appears under Research Grants, with
 the grant text appended.

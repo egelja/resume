@@ -196,9 +196,11 @@ publications:
     venue: In Proceedings of the ACM/IEEE International Conference on Embedded Artificial Intelligence and Sensing Systems
     venue_short: SenSys '27
     location: Boulder, CO, USA
-    extra: >-
-      Also, arXiv Hardware Architecture (cs.AR)
-      [arXiv:2607.23000](https://arxiv.org/abs/2607.23000), July 2026.
+    doi: 10.1145/3862575.3862816
+    arxiv:
+      id: "2607.23000"
+      category: Hardware Architecture (cs.AR)
+      date: "2026-07"
 
   - title: "SEQC: Stratify-Elaborate Quantum Compilation Towards Modular Hybrid Architectures"
     url: https://marusz.com/papers/2026-09_quantum-chiplet_Maruszewski-Jeng.pdf
@@ -207,8 +209,11 @@ publications:
     venue: In Proceedings of the IEEE International Conference on Quantum Computing and Engineering
     venue_short: QCE
     location: Toronto, ON, Canada
-    extra: >-
-      Also, [arXiv:2501.08478](https://arxiv.org/abs/2501.08478).
+    doi: 10.1109/QCE68830.2026.00104
+    arxiv:
+      id: "2501.08478"
+      category: Quantum Physics (quant-ph)
+      date: "2025-01"
     media:
       - outlet: The Quantum Insider
         title: Researchers Say Quantum Compiler Boosts Speed And Reliability For Chiplet-Based Modular Systems
@@ -225,11 +230,12 @@ publications:
     date: "2025-06"
     authors: [me]
     venue: M.S. Thesis, Northwestern University, Technical Report NU-CS-2025-05
-    location: Evanston, IL
-    extra: >-
-      DOI: [https://doi.org/10.21985/n2-bsav-a158](https://doi.org/10.21985/n2-bsav-a158).
-      Also, arXiv Hardware Architecture (cs.AR)
-      [arXiv:2505.21669](https://arxiv.org/abs/2505.21669), June 2025.
+    location: Evanston, IL, USA
+    doi: 10.21985/n2-bsav-a158
+    arxiv:
+      id: "2505.21669"
+      category: Hardware Architecture (cs.AR)
+      date: "2025-06"
 
 # ---------------------------------------------------------------------------
 # Honors with a `grant:` field are also listed under Research Grants.

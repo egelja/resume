@@ -4,7 +4,7 @@
 \cventry
   \cvtitlenote{<< p.title | link(p.url) >>}{<% if p.tag %><< p.tag | tex >>, <% endif %><< p.date | month >>}
   \begin{cvblock}
-    \item << p.authors | authors >>. << p.venue | tex >><% if p.venue_short %> (\textbf{<< p.venue_short | tex >>})<% endif %><% if p.location %>, << p.location | tex >><% endif %>, << p.date | month_full >>.<% if p.extra %> << p.extra | tex >><% endif %>
+    \item << p.authors | authors >>. << p.venue | tex >><% if p.venue_short %> (\textbf{<< p.venue_short | tex >>})<% endif %><% if p.location %>, << p.location | tex >><% endif %>, << p.date | month_full >>.<% if p.doi %> DOI: << ('https://doi.org/' ~ p.doi) | link('https://doi.org/' ~ p.doi) >>.<% endif %><% if p.arxiv %> Also, arXiv << p.arxiv.category | tex >> << ('arXiv:' ~ p.arxiv.id) | link('https://arxiv.org/abs/' ~ p.arxiv.id) >>, << p.arxiv.date | month_full >>.<% endif %><% if p.extra %> << p.extra | tex >><% endif %>
 
 <% if p.authors | has_equal %>
     \item \cvnote{(* denotes equal contribution)}
